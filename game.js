@@ -763,14 +763,15 @@ function resizeCanvas() {
 
   const isTabletOrPhone = width < 860;
   const isPhone = width < 560;
-  const topReserved = width < 380 ? 58 : isPhone ? 86 : 96;
-  const bottomReserved = isTabletOrPhone ? Math.min(width < 380 ? 154 : 176, height * 0.28) : 28;
+  const topReserved = width < 380 ? 48 : isPhone ? 68 : 88;
+  const bottomReserved = isTabletOrPhone ? Math.min(width < 380 ? 108 : 124, height * 0.2) : 28;
   const rightReserved = isTabletOrPhone ? 0 : 270;
   const usableWidth = Math.max(280, width - rightReserved - 20);
   const usableHeight = Math.max(260, height - topReserved - bottomReserved - 16);
 
   const fittedTile = Math.min(usableWidth / COLS, usableHeight / ROWS);
-  WORLD.tile = Math.max(18, fittedTile * WORLD.compactScale);
+  const scale = isPhone ? 1 : isTabletOrPhone ? 0.98 : WORLD.compactScale;
+  WORLD.tile = Math.max(18, fittedTile * scale);
   WORLD.originX = Math.max(8, (usableWidth - COLS * WORLD.tile) / 2 + 10);
   WORLD.originY = topReserved + Math.max(0, (usableHeight - ROWS * WORLD.tile) / 2);
 }
