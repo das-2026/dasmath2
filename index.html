@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>DasMath</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="topbar" aria-label="Game status">
+        <div>
+          <p class="eyebrow">DasMath</p>
+          <h1>Learn. Play. Level Up.</h1>
+        </div>
+        <div class="stats" aria-live="polite">
+          <span><strong id="classLabel">P1</strong> Class</span>
+          <span><strong id="levelLabel">1</strong> Level</span>
+          <span><strong id="scoreLabel">0</strong> Score</span>
+          <span><strong id="starsLabel">0</strong> Stars</span>
+        </div>
+      </section>
+
+      <section class="play-area" aria-label="DasMath game">
+        <aside class="mission-panel">
+          <div class="student-card">
+            <div class="mini-avatar" aria-hidden="true">
+              <span class="head"></span>
+              <span class="body"></span>
+            </div>
+            <div>
+              <h2 id="levelTitle">Garden Sums</h2>
+              <p id="levelGoal">Find the math gates, solve them, then reach the golden finish.</p>
+            </div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span>Problems solved</span>
+              <strong id="progressText">0 / 3</strong>
+            </div>
+            <div class="progress-track">
+              <span id="progressFill"></span>
+            </div>
+          </div>
+          <p class="hint" id="hintText">Run through the platform world. Hit each math question block and reach the exit.</p>
+          <div class="controls keyboard">
+            <button type="button" data-move="up" aria-label="Move up">▲</button>
+            <div>
+              <button type="button" data-move="left" aria-label="Move left">◀</button>
+              <button type="button" data-move="down" aria-label="Move down">▼</button>
+              <button type="button" data-move="right" aria-label="Move right">▶</button>
+            </div>
+          </div>
+        </aside>
+
+        <div class="canvas-wrap">
+          <canvas id="gameCanvas" width="960" height="640" aria-label="DasMath level map"></canvas>
+          <div class="canvas-note" id="toast" role="status" aria-live="polite">Ready for Level 1</div>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="challenge" id="challengeDialog" aria-labelledby="problemTitle">
+      <form method="dialog" id="answerForm">
+        <p class="eyebrow">Math Gate</p>
+        <h2 id="problemTitle">Solve to move on</h2>
+        <p class="topic-pill" id="topicText">Numbers</p>
+        <div class="problem-card">
+          <span id="problemText">2 + 3 = ?</span>
+        </div>
+        <label for="answerInput">Your answer</label>
+        <div class="answer-row">
+          <input id="answerInput" name="answer" type="text" inputmode="text" autocomplete="off" required>
+          <button type="submit">Check</button>
+        </div>
+        <p class="attempts" id="attemptText">3 attempts left</p>
+        <p class="feedback" id="feedbackText"></p>
+        <div class="ai-help" id="aiHelp" hidden>
+          <strong>AI Coach</strong>
+          <p id="aiHelpText"></p>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="class-select" id="classDialog" aria-labelledby="classTitle">
+      <form method="dialog">
+        <p class="eyebrow">DasMath Setup</p>
+        <h2 id="classTitle">Choose your class</h2>
+        <p class="class-copy">DasMath will set the questions to the right difficulty.</p>
+        <div class="class-grid" id="classGrid">
+          <button type="button" data-class="1">Primary 1</button>
+          <button type="button" data-class="2">Primary 2</button>
+          <button type="button" data-class="3">Primary 3</button>
+          <button type="button" data-class="4">Primary 4</button>
+          <button type="button" data-class="5">Primary 5</button>
+          <button type="button" data-class="6">Primary 6</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="challenge complete" id="completeDialog" aria-labelledby="completeTitle">
+      <form method="dialog">
+        <p class="eyebrow">Brilliant Work</p>
+        <h2 id="completeTitle">DasMath champion!</h2>
+        <p id="completeText">You finished the game and solved every gate.</p>
+        <button type="button" id="restartButton">Play again</button>
+      </form>
+    </dialog>
+
+    <script src="game.js"></script>
+  </body>
+</html>
